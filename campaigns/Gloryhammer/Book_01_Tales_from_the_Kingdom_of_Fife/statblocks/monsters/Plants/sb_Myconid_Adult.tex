@@ -1,0 +1,71 @@
+\begin{DndMonster}[width=0.5\textwidth]{Myconid Adult\phantomsection\addcontentsline{toc}{subsection}{Myconid Adult}\label{monster:MyconidAdult}}
+	\DndMonsterType{Medium Plant, Lawful Neutral}
+	
+	% If you want to use commas in the key values, enclose the values in braces.
+	\DndMonsterBasics[
+		armor-class = {12},
+		initiative	= 0,
+		hit-points  = {\DndDice{3d8 + 3}},
+		speed       = {20 ft.},
+	]
+	
+	\renewcommand{\AbilityScoreSpacer}{~}
+	\DndMonsterAbilityScores[
+		str = 10,
+		dex = 10,
+		con = 12,
+		int = 10,
+		wis = 13,
+		cha = 7,
+	]
+	
+	\DndMonsterDetails[
+%		saving-throws			= {STR +4, CON +4},
+%		skills					= {Stealth +1},
+%		damage-vulnerabilities	= {Fire},
+%		damage-resistances		= {Necrotic},
+%		damage-immunities		= {Deafened},
+%		condition-immunities	= {Poisoned},
+%		gear					= {Dagger, Vial of Poison (Basic)},
+		senses					= {Darkvision 120 ft., Passive Perception 11},
+		languages				= {Telepathy 240 ft.},
+		challenge				= 1/2,
+%		proficiency-bonus		= +2,
+	]
+	
+	\DndMonsterSection{Traits}
+	\DndMonsterAction{Sun Sickness}
+	While in sunlight, the myconid has Disadvantage on D20 Tests. The myconid dies if it spends more than 1 hour in sunlight.
+	
+	\DndMonsterSection{Actions}
+	\DndMonsterAttack[
+		name			= Slam,
+		distance		= melee,	% valid options are in the set {both,melee,ranged}
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +2,
+		reach			= 5,
+%		range			= 20/60,
+		targets			= one target,
+		dmg				= \DndDice{1d8},
+		dmg-type		= Bludgeoning,
+		plus-dmg		= \DndDice{1d6},
+		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d20},
+%		or-dmg-when		= { if used with two hands},
+%		extra			= {},
+	]
+	
+	\DndMonsterSavingThrowEffect[%
+		name		= {Pacifying Spores (1/Day)},%
+%		description	= {},%
+		save_skill	= {Constitution},%
+		save_dc		= {11},%
+		targets		= {one creature the myconid can see within 10 feet},%
+		failure		= {The target has the Stunned condition and repeats the save at the end of each of its turns, ending the effect on itself on a success},%
+%		success		= {},%
+		extra		= {After 1 minute, it succeeds automatically}%
+	]%
+	
+	\DndMonsterAction{Rapport Spores}
+	The myconid expels spores in a 30-foot Emanation originating from itself. Creatures in that area with an Intelligence score of 2 or higher that aren't Constructs, Elementals, or Undead gain telepathy with a range of 30 feet for 1 hour.
+\end{DndMonster}

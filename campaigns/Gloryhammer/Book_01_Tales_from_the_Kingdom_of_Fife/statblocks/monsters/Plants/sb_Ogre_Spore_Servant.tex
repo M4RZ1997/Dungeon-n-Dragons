@@ -1,0 +1,70 @@
+\begin{DndMonster}[width=0.5\textwidth]{Ogre Spore Servant\phantomsection\addcontentsline{toc}{subsection}{Ogre Spore Servant}\label{monster:OgreSporeServant}}
+	\DndMonsterType{Large Plant, Unaligned}
+	
+	% If you want to use commas in the key values, enclose the values in braces.
+	\DndMonsterBasics[
+		armor-class = {11},
+		initiative	= -1,
+		hit-points  = {\DndDice{8d10 + 24}},
+		speed       = {40 ft.},
+	]
+	
+	\renewcommand{\AbilityScoreSpacer}{~}
+	\DndMonsterAbilityScores[
+		str = 19,
+		dex = 8,
+		con = 16,
+		int = 2,
+		wis = 6,
+		cha = 1,
+	]
+	
+	\DndMonsterDetails[
+%		saving-throws			= {STR +4, CON +4},
+%		skills					= {Stealth +1},
+%		damage-vulnerabilities	= {Fire},
+%		damage-resistances		= {Necrotic},
+		damage-immunities		= {Poison},
+		condition-immunities	= {Blinded, Charmed, Frightened, Paralyzed, Poisoned},
+		gear					= {Greatclub, 3 Javelins},
+		senses					= {Blindsight 30 ft., Darkvision 60 ft., Passive Perception 8},
+		languages				= {Telepathy 30 ft.},
+		challenge				= 2,
+%		proficiency-bonus		= +2,
+	]
+	
+	\DndMonsterSection{Actions}
+	\DndMonsterAttack[
+		name			= Greatclub,
+		distance		= melee,	% valid options are in the set {both,melee,ranged}
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +6,
+		reach			= 5,
+%		range			= 20/60,
+		targets			= one target,
+		dmg				= \DndDice{2d8 + 4},
+		dmg-type		= Bludgeoning,
+%		plus-dmg		= \DndDice{1d4},
+%		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d20},
+%		or-dmg-when		= { if used with two hands},
+%		extra			= {},
+	]
+	
+	\DndMonsterAttack[
+		name			= Javelin,
+		distance		= both,	% valid options are in the set {both,melee,ranged}
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +6,
+		reach			= 5,
+		range			= 30/120,
+		targets			= one target,
+		dmg				= \DndDice{2d6 + 4},
+		dmg-type		= Piercing,
+%		plus-dmg		= \DndDice{1d4},
+%		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d20},
+%		or-dmg-when		= { if used with two hands},
+%		extra			= {},
+	]
+\end{DndMonster}

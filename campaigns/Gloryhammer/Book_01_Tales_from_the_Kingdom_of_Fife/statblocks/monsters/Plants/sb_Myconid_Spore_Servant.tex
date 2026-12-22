@@ -1,0 +1,53 @@
+\begin{DndMonster}[width=0.5\textwidth]{Myconid Spore Servant\phantomsection\addcontentsline{toc}{subsection}{Myconid Spore Servant}\label{monster:MyconidSporeServant}}
+	\DndMonsterType{Small or Medium Plant, Unaligned}
+	
+	% If you want to use commas in the key values, enclose the values in braces.
+	\DndMonsterBasics[
+		armor-class = {13},
+		initiative	= +1,
+		hit-points  = {\DndDice{5d8 + 15}},
+		speed       = {20 ft.},
+	]
+	
+	\renewcommand{\AbilityScoreSpacer}{~}
+	\DndMonsterAbilityScores[
+		str = 16,
+		dex = 12,
+		con = 16,
+		int = 2,
+		wis = 6,
+		cha = 1,
+	]
+	
+	\DndMonsterDetails[
+%		saving-throws			= {STR +4, CON +4},
+%		skills					= {Stealth +1},
+%		damage-vulnerabilities	= {Fire},
+%		damage-resistances		= {Necrotic},
+		damage-immunities		= {Poison},
+		condition-immunities	= {Blinded, Charmed, Frightened, Paralyzed, Poisoned},
+%		gear					= {Dagger, Vial of Poison (Basic)},
+		senses					= {Blindsight 30 ft., Passive Perception 8},
+		languages				= {Telepathy 30 ft.},
+		challenge				= 1,
+%		proficiency-bonus		= +2,
+	]
+	
+	\DndMonsterSection{Actions}
+	\DndMonsterAttack[
+		name			= Slam,
+		distance		= melee,	% valid options are in the set {both,melee,ranged}
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +5,
+		reach			= 5,
+%		range			= 20/60,
+		targets			= one target,
+		dmg				= \DndDice{1d6 + 3},
+		dmg-type		= Bludgeoning,
+		plus-dmg		= \DndDice{1d4},
+		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d20},
+%		or-dmg-when		= { if used with two hands},
+%		extra			= {},
+	]
+\end{DndMonster}

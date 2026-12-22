@@ -1,0 +1,106 @@
+\begin{DndMonster}[width=0.5\textwidth]{Mountainweaver\phantomsection\addcontentsline{toc}{subsection}{Mountainweaver}\label{monster:Mountainweaver}} % Name of Monster / Creature
+	\DndMonsterType{Large Monstrosity, Unaligned}
+	
+	% Monster Basic Stats
+	\DndMonsterBasics[
+		armor-class = {15},
+		hit-points  = {\DndDice{9d10 + 27}},
+		speed       = {30 ft., Climb 30 ft.},
+		initiative	= +2,
+	]
+	
+	\renewcommand{\AbilityScoreSpacer}{~} % needed so it displays correctly
+	
+	% Monster Ability Scores
+	\DndMonsterAbilityScores[
+		str = 18,
+		dex = 14,
+		con = 16,
+		int = 3,
+		wis = 14,
+		cha = 5,
+	]
+	
+	% Monster Proficiencies, Vulnerabilities, Resistances, Immunities, Senses, Languages, CR, and Proficiency Bonus
+	\DndMonsterDetails[
+%		saving-throws			= {STR +0, DEX +0, CON +5, INT +5, WIS -5},
+		skills					= {Perception +4, Stealth +4},
+%		damage-vulnerabilities	= {Cold},
+		damage-resistances		= {Poison},
+%		damage-immunities		= {Cold, Fire},
+%		condition-immunities	= {Frightened, Poisoned},
+%		gear					= {a mysterious item},
+		senses					= {Darkvision 60 ft., Passive Perception 14},
+%		languages				= {Common, Abyssal},
+		challenge				= 3, % XP are calculated automatically; can be omitted to display "-"
+		proficiency-bonus		= +2, % default value +2
+	]
+	
+	\DndMonsterSection{Traits}
+	\DndMonsterAction{Spider Climb}
+	The Mountainweaver can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+	
+	\DndMonsterAction{Web Sense}
+	While in contact with a web, the Mountainweaver knows the exact location of any other creature in contact with the same web.
+	
+	\DndMonsterAction{Web Walker}
+	The Mountainweaver ignores movement restrictions caused by webbing.
+	
+	\DndMonsterAction{Thermal Vigor}
+	If the Mountainweaver starts its turn within 10 feet of an active geothermal vent, the first time it hits with Venomous Bite or Scythe Slash before the end of that turn, the attack deals an additional \DndDice{1d6} Piercing or Slashing damage, respectively.
+	
+	\DndMonsterSection{Actions}
+	\DndMonsterAction{Multiattack}
+	The Mountainweaver makes one Venomous Bite attack and one Scythe Slash attack.
+	
+	\DndMonsterAttack[
+		name			= Venomous Bite,
+		distance		= melee,	% valid options are in the set {both,melee,ranged},
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +6,
+		reach			= 5,
+%		range			= 20/60,
+		targets			= one target,
+		dmg				= \DndDice{2d8 + 4},
+		dmg-type		= Piercing,
+		plus-dmg		= \DndDice{1d6},
+		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d10 + 2},
+%		or-dmg-when		= {},
+%		extra			= {},
+	]
+	
+	\DndMonsterAttack[
+		name			= Scythe Slash,
+		distance		= melee,	% valid options are in the set {both,melee,ranged},
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +6,
+		reach			= 5,
+%		range			= 20/60,
+		targets			= one target,
+		dmg				= \DndDice{1d10 + 4},
+		dmg-type		= Slashing,
+%		plus-dmg		= \DndDice{1d6},
+%		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d10 + 2},
+%		or-dmg-when		= {},
+%		extra			= {},
+	]
+	
+	\DndMonsterAttack[
+		name			= Web Shot,
+		distance		= ranged,	% valid options are in the set {both,melee,ranged},
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +6,
+%		reach			= 5,
+		range			= 30/60,
+		targets			= one target,
+%		dmg				= \DndDice{1d10 + 4},
+%		dmg-type		= Slashing,
+%		plus-dmg		= \DndDice{1d6},
+%		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d10 + 2},
+%		or-dmg-when		= {},
+		extra			= {The target has the Restrained condition. As an Action, the target can make a DC 14 Strength Check, destroying the webbing on a success. The web can also be destroyed (AC 10; HP 5;\linebreak\hspace*{0.35cm}Vulnerability to Fire damage; Immunity to Poison and Psychic\linebreak\hspace*{0.6cm}damage)},
+	]
+\end{DndMonster}

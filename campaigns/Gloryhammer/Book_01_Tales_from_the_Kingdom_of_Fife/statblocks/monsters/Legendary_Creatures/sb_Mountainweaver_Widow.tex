@@ -1,0 +1,109 @@
+\begin{DndMonster}[width=0.5\textwidth]{Mountainweaver Widow\phantomsection\addcontentsline{toc}{subsection}{Mountainweaver Widow}\label{monster:MountainweaverWidow}} % Name of Monster / Creature
+	\DndMonsterType{Huge Monstrosity, Unaligned}
+	
+	% Monster Basic Stats
+	\DndMonsterBasics[
+		armor-class = {17},
+		hit-points  = {\DndDice{15d12 + 60}},
+		speed       = {35 ft., Climb 35 ft.},
+		initiative	= +2,
+	]
+	
+	\renewcommand{\AbilityScoreSpacer}{~} % needed so it displays correctly
+	
+	% Monster Ability Scores
+	\DndMonsterAbilityScores[
+		str = 20,
+		dex = 14,
+		con = 18,
+		int = 4,
+		wis = 14,
+		cha = 6,
+	]
+	
+	% Monster Proficiencies, Vulnerabilities, Resistances, Immunities, Senses, Languages, CR, and Proficiency Bonus
+	\DndMonsterDetails[
+		saving-throws			= {CON +7, WIS +5},
+		skills					= {Perception +5, Stealth +5},
+%		damage-vulnerabilities	= {Cold},
+		damage-resistances		= {Poison},
+%		damage-immunities		= {Cold, Fire},
+		condition-immunities	= {Poisoned},
+%		gear					= {a mysterious item},
+		senses					= {Darkvision 60 ft., Tremorsense 30 ft., Passive Perception 15},
+%		languages				= {Common, Abyssal},
+		challenge				= 7, % XP are calculated automatically; can be omitted to display "-"
+		proficiency-bonus		= +3, % default value +2
+	]
+	
+	\DndMonsterSection{Traits}
+	\DndMonsterAction{Spider Climb}
+	The Widow can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+	
+	\DndMonsterAction{Web Sense}
+	While in contact with a web, the Widow knows the exact location of any other creature in contact with the same web.
+	
+	\DndMonsterAction{Web Walker}
+	The Widow ignores movement restrictions caused by webbing.
+	
+	\DndMonsterAction{Legendary Resistance (1/Day)}
+	If the Widow fails a Saving Throw, it can choose to succeed instead.
+	
+	\DndMonsterSection{Actions}
+	\DndMonsterAction{Multiattack}
+	The Widow makes one Venomous Bite attack and one Scythe Slash attack.
+	
+	\DndMonsterAttack[
+		name			= Venomous Bite,
+		distance		= melee,	% valid options are in the set {both,melee,ranged},
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +8,
+		reach			= 10,
+%		range			= 20/60,
+		targets			= one target,
+		dmg				= \DndDice{2d10 + 5},
+		dmg-type		= Piercing,
+		plus-dmg		= \DndDice{2d6},
+		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d10 + 2},
+%		or-dmg-when		= {},
+%		extra			= {},
+	]
+	
+	\DndMonsterAttack[
+		name			= Scythe Slash,
+		distance		= melee,	% valid options are in the set {both,melee,ranged},
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +8,
+		reach			= 10,
+%		range			= 20/60,
+		targets			= one target,
+		dmg				= \DndDice{2d8 + 5},
+		dmg-type		= Slashing,
+%		plus-dmg		= \DndDice{1d6},
+%		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d10 + 2},
+%		or-dmg-when		= {},
+%		extra			= {},
+	]
+	
+	\DndMonsterSavingThrowEffect[name = {Venom Spray (Recharge 5-6)},
+%		description = {},
+		save_skill = {Constitution},
+		save_dc = {15},
+		targets = {each creature in a 15-foot Cone},
+		failure = {\DndDice{7d6} Poison damage, and the target has the Poisoned condition until the end of its next turn},
+		success = {Half damage only},
+%		extra={}
+	]
+	
+	\DndMonsterAction{Entangling Web (Recharge 5-6)}
+	The Widow covers a 15-foot Square within 60 feet of itself with webbing. Each creature in that area must succeed on a DC 16 Dexterity Saving Throw or have the Restrained condition. The webbed area is Difficult Terrain. A Restrained creature can use an Action to make a DC 16 Strength Check, freeing itself on a success. Each 5-foot section of webbing can also be destroyed (Ac 10; HP 10; Vulnerability to Fire damage; Immunity to Poison and Psychic damage).
+	
+	\DndMonsterSection{Legendary Action}
+	The Widow can take two Legendary Actions per round, using one at a time at the end of another creature's turn. Each option can be used only once per round. The Widow regains its spent Legendary Actions at the start of its turn.
+	\begin{DndMonsterLegendaryActions}
+		\DndMonsterLegendaryAction{Skitter}{The Widow moves up to half its Speed without provoking Opportunity Attacks.}
+		\DndMonsterLegendaryAction{Scythe Strike}{The Widow makes one Scythe Slash attack.}
+	\end{DndMonsterLegendaryActions}
+\end{DndMonster}

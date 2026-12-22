@@ -1,0 +1,77 @@
+\begin{DndMonster}[width=0.5\textwidth]{Myconid Sovereign\phantomsection\addcontentsline{toc}{subsection}{Myconid Sovereign}\label{monster:MyconidSovereign}}
+	\DndMonsterType{Large Plant, Lawful Neutral}
+	
+	% If you want to use commas in the key values, enclose the values in braces.
+	\DndMonsterBasics[
+		armor-class = {13},
+		initiative	= 0,
+		hit-points  = {\DndDice{6d10 + 12}},
+		speed       = {30 ft.},
+	]
+	
+	\renewcommand{\AbilityScoreSpacer}{~}
+	\DndMonsterAbilityScores[
+		str = 12,
+		dex = 10,
+		con = 14,
+		int = 13,
+		wis = 15,
+		cha = 10,
+	]
+	
+	\DndMonsterDetails[
+%		saving-throws			= {STR +4, CON +4},
+%		skills					= {Stealth +1},
+%		damage-vulnerabilities	= {Fire},
+%		damage-resistances		= {Necrotic},
+%		damage-immunities		= {Deafened},
+%		condition-immunities	= {Poisoned},
+%		gear					= {Dagger, Vial of Poison (Basic)},
+		senses					= {Darkvision 120 ft., Passive Perception 12},
+		languages				= {Telepathy 240 ft.},
+		challenge				= 2,
+%		proficiency-bonus		= +2,
+	]
+	
+	\DndMonsterSection{Traits}
+	\DndMonsterAction{Sun Sickness}
+	While in sunlight, the myconid has Disadvantage on D20 Tests. The myconid dies if it spends more than 1 hour in sunlight.
+	
+	\DndMonsterSection{Actions}
+	\DndMonsterAction{Multiattack}
+	The myconid makes one Slam attack and uses Pacifying Spores.
+	
+	\DndMonsterAttack[
+		name			= Slam,
+		distance		= melee,	% valid options are in the set {both,melee,ranged}
+%		type			= weapon,	% valid options are in the set {weapon,spell}
+		mod				= +3,
+		reach			= 5,
+%		range			= 20/60,
+		targets			= one target,
+		dmg				= \DndDice{2d4 + 1},
+		dmg-type		= Bludgeoning,
+		plus-dmg		= \DndDice{2d4},
+		plus-dmg-type	= Poison,
+%		or-dmg			= \DndDice{1d20},
+%		or-dmg-when		= { if used with two hands},
+%		extra			= {},
+	]
+	
+	\DndMonsterAction{Animating Spores (3/Day)}
+	The myconid releases spores at a Medium or Small corpse within 5 feet of it that wasn't a Construct or an Undead. In 24 hours, the corpse rises as a \hyperref[monster:MyconidSporeServant]{\LinkFont{Myconid Spore Servant}}. The corpse stays animate for 1d4 + 1 weeks or until destroyed, and it can't be animated again in this way.
+	
+	\DndMonsterSavingThrowEffect[%
+		name		= {Pacifying Spores},%
+%		description	= {},%
+		save_skill	= {Constitution},%
+		save_dc		= {12},%
+		targets		= {one creature the myconid can see within 10 feet},%
+		failure		= {The target has the Stunned condition and repeats the save at the end of each of its turns, ending the effect on itself on a success},%
+%		success		= {},%
+		extra		= {After 1 minute, it succeeds automatically}%
+	]%
+	
+	\DndMonsterAction{Rapport Spores}
+	The myconid expels spores in a 30-foot Emanation originating from itself. Creatures in that area with an Intelligence score of 2 or higher that aren't Constructs, Elementals, or Undead gain telepathy with a range of 30 feet for 1 hour.
+\end{DndMonster}
